@@ -1,6 +1,7 @@
 # Logical circuit simulation
 
 A standalone package for simulating Steane-code logical single-qubit state preparation and logical GHZ state generation.
+
 This package also covers the logical CNOT test and SWAP test discussed in the paper.
 
 ## Installation
