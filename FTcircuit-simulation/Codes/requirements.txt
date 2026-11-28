@@ -1,0 +1,4 @@
+numpy==2.4.4
+simplejson==3.20.2
+stim==1.15.0
+icecream==2.2.0
