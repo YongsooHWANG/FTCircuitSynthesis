@@ -4,6 +4,8 @@ A standalone package for simulating Steane-code logical single-qubit state prepa
 
 This package also covers the logical CNOT test and SWAP test discussed in the paper.
 
+Note that the files in this GitHub repository were developed by Y. Hwang, but uploaded with the assistance of ChatGPT.
+
 ## Installation
 
 Tested with Python 3.13. Run the following commands from this directory.
@@ -63,10 +65,24 @@ The original files were left unchanged. This distribution removes external-direc
 
 Existing results, tests, review documents, caches, and virtual environments are not included. `.gitignore` excludes `outputs/` and generated results using the default filename pattern.
 
-## Validation and known limitations
+## Authors
+- Yongsoo Hwang (ETRI, Quantum Technology Research Department), yhwang@etri.re.kr
 
-The package was run from a temporary working directory outside the original project. With Python 3.13 and the package versions in `requirements.txt`, all cases for architectures 2 and 23 were run with 2, 3, and 4 logical qubits, one worker, and one iteration per physical error rate. Execution and JSON output were verified. These small runs check functionality; they do not establish statistical accuracy.
+## Reference
+If you use our project for your research, we would be grateful if you referred to it by citing the following publication:
+```
+@article{hwang2022,
+  author    = {Y. Hwang},
+  title     = {Fault-Tolerant Circuit Synthesis for Universal Fault-Tolerant Quantum Computing},
+  ee        = {https://arxiv.org/abs/2206.02691},
+  year      = {2022},
+}
+```
 
-Under the same conditions, all cases for architecture 0 and state preparation for architecture 3 were also run. JSON output was verified for both paths specified with `--output` and the default dated filenames.
+## License
+This project is licensed under the [BSD-3-Clause](/docs/LICENSE.md)
 
-Running CNOT for architecture 3 triggered `TypeError: unhashable type: 'dict'` in the existing mapping logic in `run_circuit_stim()`. The parent process also continued waiting after the worker failed. The relevant code and data are preserved from the original project, so simulations involving multiple blocks on architecture 3 require a separate fix and validation. The usage examples above use the verified architectures 2 and 23.
+## Acknowledgement
+
+This work was partly supported by Institute for Information & communications Technology Promotion (IITP) grant funded by the Korea government (MSIT) (No. 2019-0-00003, Research and Development of Core Technologies for Programming, Running, Implementing and Validating of Fault-Tolerant Quantum Computing System & No.2022-0-00463, Development of a quantum repeater in optical ﬁber networks for quantum internet) and the National Research Foundation of Korea (NRF) grant funded by the Korea government (MSIT) (No. NRF-2019M3E4A1080146).
+
