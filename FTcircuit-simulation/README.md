@@ -4,7 +4,7 @@ A standalone package for simulating Steane-code logical single-qubit state prepa
 
 This package also covers the logical CNOT test and SWAP test discussed in the paper.
 
-Note that the files in this GitHub repository were developed by Y. Hwang, but uploaded with the assistance of ChatGPT.
+Note that the files in this GitHub repository were uploaded with the assistance of ChatGPT.
 
 ## Installation
 
