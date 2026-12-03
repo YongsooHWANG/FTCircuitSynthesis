@@ -26,7 +26,7 @@ import layout_generator
 import util
 
 sys.path.insert(0, "../src")
-import ftsynthesis as synthesizer
+import ftsynthesizer_v2 as synthesizer
 
 
 if __name__ == "__main__":
@@ -106,7 +106,7 @@ if __name__ == "__main__":
         path_qchip1 = qchip1_layout.get("result_file")
 
         # synthesis result
-        synthesis_result[stabilizer_measure] = synthesizer.synthesize(ftqc_protocol[stabilizer_measure],
+        synthesis_result[stabilizer_measure] = synthesizer.manage_synthesize(ftqc_protocol[stabilizer_measure],
                                                                         path_qchip1,
                                                                         synthesis_option=synthesis_option)
 
@@ -148,6 +148,7 @@ if __name__ == "__main__":
     # preparation of logical zero state
     table_data_qubits = {k: v for k, v in data_best_logical_qubit_configuration.items()
                         if "data" in k}
+    
     pprint(table_data_qubits)
 
     # Encoder
@@ -156,7 +157,7 @@ if __name__ == "__main__":
     print(f" protocol : {protocol}")
     print("===============")
 
-    synthesis_result[protocol] = synthesizer.synthesize(ftqc_protocol[protocol],
+    synthesis_result[protocol] = synthesizer.manage_synthesize(ftqc_protocol[protocol],
                                                         path_qchip1,
                                                         synthesis_option=synthesis_option,
                                                         qubit_table=table_data_qubits)
@@ -172,7 +173,7 @@ if __name__ == "__main__":
     print("===============")
 
     synthesis_option["moveback"] = False
-    synthesis_result[protocol] = synthesizer.synthesize(ftqc_protocol[protocol],
+    synthesis_result[protocol] = synthesizer.manage_synthesize(ftqc_protocol[protocol],
                                                         path_qchip1,
                                                         synthesis_option=synthesis_option)
 
@@ -223,7 +224,7 @@ if __name__ == "__main__":
 
         synthesis_option["moveback"] = True
         revised_protocol_name = f"{protocol}-{neighbor_direction}"
-        synthesis_result[revised_protocol_name] = synthesizer.synthesize(ftqc_protocol[protocol],
+        synthesis_result[revised_protocol_name] = synthesizer.manage_synthesize(ftqc_protocol[protocol],
                                                                 path_qchip_extended_vertical,
                                                                 synthesis_option=synthesis_option,
                                                                 qubit_table=extended_layout)
@@ -254,7 +255,7 @@ if __name__ == "__main__":
 
         util.display_qubit_mapping(extended_layout, extended_layout_size)
         revised_protocol_name = f"{protocol}-{neighbor_direction}-d2m"
-        synthesis_result[revised_protocol_name] = synthesizer.synthesize(ftqc_protocol[protocol],
+        synthesis_result[revised_protocol_name] = synthesizer.manage_synthesize(ftqc_protocol[protocol],
                                                             path_qchip_extended_vertical,
                                                             synthesis_option=synthesis_option,
                                                             qubit_table=extended_layout)
@@ -279,7 +280,7 @@ if __name__ == "__main__":
 
         util.display_qubit_mapping(extended_layout, extended_layout_size)
         revised_protocol_name = f"{protocol}-{neighbor_direction}-m2d"
-        synthesis_result[revised_protocol_name] = synthesizer.synthesize(ftqc_protocol[protocol],
+        synthesis_result[revised_protocol_name] = synthesizer.manage_synthesize(ftqc_protocol[protocol],
                                                             path_qchip_extended_vertical,
                                                             synthesis_option=synthesis_option,
                                                             qubit_table=extended_layout)
@@ -289,10 +290,9 @@ if __name__ == "__main__":
                                      extended_layout_size,
                                      write_file=True)
 
+    # write the circuit synthesis result data
+    file_performance = f"protocol_performance-{code}-{job_id}.json"
+    path_performance = os.path.join(job_dir, file_performance)
 
-    # # write the circuit synthesis result data
-    # file_performance = f"protocol_performance-{code}-{job_id}.json"
-    # path_performance = os.path.join(job_dir, file_performance)
-
-    # with open(path_performance, "a", encoding="utf-8") as outfile:
-    #     json.dump(collection_protocol_performance, outfile, sort_keys=True, indent=4, separators=(',', ' : '))
+    with open(path_performance, "a", encoding="utf-8") as outfile:
+        json.dump(collection_protocol_performance, outfile, sort_keys=True, indent=4, separators=(',', ' : '))
