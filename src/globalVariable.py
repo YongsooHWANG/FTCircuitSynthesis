@@ -1,16 +1,11 @@
 
 # -*-coding:utf-8-*-
+# from __future__ import unicode_literals
+# version 0.5
 
-# This code is part of ftsynthesis
-# (fault-tolerant quantum circuit synthesis for fault-tolerant quantum protocols)
-#
-# Copyright 2022 ETRI
-#
-# This code is licensed under the BSD-3-Clause.
+import re
 
-'''
-    module for global constant variables
-'''
+from collections import OrderedDict
 
 str_module = 'module'
 str_qubit_array = 'qbit*'
@@ -23,6 +18,7 @@ str_gate_z = 'Z'
 str_gate_y = 'Y'
 str_gate_yi16 = 'Y_i16'
 
+str_gate_sx = 'SX'
 str_gate_i = 'I'
 str_gate_t = 'T'
 str_gate_tdag = 'Tdag'
@@ -34,6 +30,7 @@ str_gate_ry = 'Ry'
 str_gate_sx = 'SX'
 str_gate_phase = 'P'
 str_gate_u = "U"
+str_gate_r = "R"
 
 str_gate_cnot = 'CNOT'
 str_gate_cphase = 'CP'
@@ -41,6 +38,10 @@ str_gate_lcnot = 'LCNOT'
 
 str_gate_cx = 'CX'
 str_gate_cz = 'CZ'
+str_gate_cy = 'CY'
+
+str_gate_cphase = 'CP'
+str_gate_rzz = 'Rzz'
 
 str_gate_swap = 'SWAP'
 str_gate_lswap = 'LSWAP'
@@ -175,8 +176,10 @@ max_len_module_name = 0
 max_len_qubit_name = 0
 
 # list for one qubit gates and two qubit gates
-list_one_qubit_gates = []
-list_two_qubit_gates = []
+list_one_qubit_gates = None
+list_one_qubit_rotational_gates = None
+list_measure = None
+list_two_qubit_gates = None
 list_nontransversal_gate = []
 
 # dictionary for qubits and cbits for each module
@@ -217,42 +220,46 @@ list_quantum_codes = ["Steane", "Bacon-Shor", "Surface_defect", "Surface_planar"
 
 
 def initialize_globals(quantum_code=None):
-    """
-        function to define 1-qubit gate list and 2-qubit gate list
-    """
-    global list_one_qubit_gates
-    global list_two_qubit_gates
-    global list_nontransversal_gate
-    global list_function_modules
-    
-    # modules work like a one-qubit function
 
-    # gate classification: one qubit gate, two qubit gate and quantum operation
-    list_one_qubit_gates = set([str_gate_h, str_gate_x, str_gate_z, str_gate_y,
-                                str_gate_t, str_gate_tdag, str_gate_phase,
-                                str_gate_u, str_gate_sx, str_gate_rx, str_gate_ry,
-                                str_gate_s, str_gate_sdag, str_gate_rz, str_gate_i,
-                                str_gate_prepz, str_gate_prepx, str_gate_measz, str_gate_measx])
+	global list_one_qubit_gates
+	global list_two_qubit_gates
+	global list_nontransversal_gate
+	global list_function_modules		# modules work like a one-qubit function
 
-    list_two_qubit_gates = set([str_gate_cnot, str_gate_cnoth, str_gate_cnotv,
-                                str_gate_cx, str_gate_cz, str_gate_cphase,
-                                str_gate_swap, str_gate_swaph, str_gate_swapv,
-                                str_move, str_move_back, str_adjoin, str_interCNOT])
 
-    list_operations = set([str_gate_prepz, str_gate_idle])
+	# gate classification: one qubit gate, two qubit gate and quantum operation
+	list_one_qubit_gates = set([str_gate_h, str_gate_x, str_gate_z, str_gate_y, str_gate_t, str_gate_tdag,
+		str_gate_phase, str_gate_u, str_gate_sx, str_gate_rx, str_gate_ry, str_gate_r, str_gate_sx,
+		str_gate_s, str_gate_sdag, str_gate_rz, str_gate_i, str_gate_prepz, str_gate_prepx, str_gate_measz, str_gate_measx])
 
-    list_function_modules = set(["DecomposeRotation", "ControlledPhase"])
+	# 2-qubit gates
+	list_two_qubit_gates = set([str_gate_cnot, str_gate_cnoth, str_gate_cnotv, str_gate_cx, str_gate_cz, str_gate_cy,
+		str_gate_cphase, str_gate_cphase, str_gate_rzz,
+		str_gate_swap, str_gate_swaph, str_gate_swapv, str_move, str_move_back, str_adjoin, str_interCNOT])
 
-    if quantum_code:
-        print(" The quantum code is {0}".format(quantum_code))
+	list_operations = set([str_gate_prepz, str_gate_idle])
 
-        if "Steane" in quantum_code:
-            list_nontransversal_gate = set([str_gate_t, str_gate_tdag])
+	list_function_modules = set(["DecomposeRotation", "ControlledPhase"])
 
-        elif "Bacon-Shor" in quantum_code:
-            list_nontransversal_gate = set([str_gate_t, str_gate_tdag])
+	if quantum_code:
+		print(" The quantum code is {0}".format(quantum_code))
 
-        elif quantum_code in ["Surface_defect", "Surface_planar"]:
-            list_nontransversal_gate = set([str_gate_t, str_gate_tdag, str_gate_s, str_gate_sdag])
+		if "Steane" in quantum_code:
+			list_nontransversal_gate = set([str_gate_t, str_gate_tdag])
 
-        print(" The list of non-transversal gate is {0}".format(list_nontransversal_gate))
+		elif "Bacon-Shor" in quantum_code:
+			list_nontransversal_gate = set([str_gate_t, str_gate_tdag])
+
+		elif quantum_code in ["Surface_defect", "Surface_planar"]:
+			list_nontransversal_gate = set([str_gate_t, str_gate_tdag, str_gate_s, str_gate_sdag])
+
+		print(" The list of non-transversal gate is {0}".format(list_nontransversal_gate))
+
+	# else:
+	# 	print(" No quantum code is chosen. ")
+
+def set_gate_time(list_gates):
+    global dic_gate_property
+
+    for i, gate in enumerate(list_gates):
+        dic_gate_property[gate[0]] = (gate[1].time, gate[1].success_prob)
