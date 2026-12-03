@@ -25,10 +25,10 @@ def main(argv=None):
     if args.iterations < 1 or args.lap_depth < 0 or args.timeout <= 0:
         parser.error('--iterations and --timeout must be positive; --lap-depth must be nonnegative.')
     try:
-        import SABRE_FTQC_single_v2 as sabre
+        import ftsynthesizer as ftsynthesizer
         # Keep stdout valid JSON when --output=-, while showing synthesis diagnostics on stderr.
         with contextlib.redirect_stdout(sys.stderr):
-            result = sabre.manage_synthesize(
+            result = ftsynthesizer.manage_synthesize(
                 args.qasm, args.qchip, qubit_table=args.mapping,
                 synthesis_option={
                     'cost': args.cost, 'iteration': args.iterations,
