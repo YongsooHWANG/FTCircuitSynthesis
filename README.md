@@ -46,5 +46,4 @@ This project is licensed under the [BSD-3-Clause](/docs/LICENSE.md)
 
 ## Acknowledgement
 
-This work was partly supported by Institute for Information & communications Technology Promotion (IITP) grant funded by the Korea government (MSIT) (No. 2019-0-00003, Research and Development of Core Technologies for Programming, Running, Implementing and Validating of Fault-Tolerant Quantum Computing System).
-
+This work was partly supported by Institute for Information & Communications Technology Promotion (IITP) grant funded by the Korea government (MSIT) (No. 2019-0-00003, "Research and Development of Core Technologies for Programming, Running, Implementing and Validating of Fault-Tolerant Quantum Computing System"), the National Research Foundation of Korea (NRF) grant funded by the Korea government (MSIT) (No. RS-2024-00432600) and the National Research Council of Science and Technology (NST) by the Korea government (MSIT) (GTL25011-000)
